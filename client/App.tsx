@@ -284,6 +284,16 @@ const App = () => {
                   }
                 />
                 <Route
+                  path="/centres"
+                  element={
+                    <ProtectedRoute>
+                      <AppLayout>
+                        <RecyclingCenters />
+                      </AppLayout>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
                   path="/buyback"
                   element={
                     <ProtectedRoute>

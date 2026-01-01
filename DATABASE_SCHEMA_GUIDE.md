@@ -1,6 +1,7 @@
 # EcoSort Smart Waste Management - Database Schema Guide
 
 ## 📋 Table of Contents
+
 1. [Overview](#overview)
 2. [Table Structures](#table-structures)
 3. [Relationships](#relationships)
@@ -13,6 +14,7 @@
 ## Overview
 
 The EcoSort application uses **12 interconnected tables** in Supabase PostgreSQL to manage:
+
 - 🚚 Waste Pickup Scheduling
 - 📋 Environmental Issue Reporting
 - 💬 User Communication & Messaging
@@ -27,6 +29,7 @@ The EcoSort application uses **12 interconnected tables** in Supabase PostgreSQL
 ## Table Structures
 
 ### 1. **pickups** - Schedule Waste Pickup
+
 **Purpose:** Store waste pickup requests and track collection status
 
 ```sql
@@ -49,12 +52,14 @@ Columns:
 ```
 
 **Indexes:**
+
 - `user_id` - Find pickups by user
 - `status` - Filter by status
 - `pickup_date` - Schedule queries
 - `worker_id` - Assign to workers
 
 **Sample Data:**
+
 ```json
 {
   "id": "550e8400-e29b-41d4-a716-446655440000",
@@ -73,6 +78,7 @@ Columns:
 ---
 
 ### 2. **illegal_reports** - Report Environmental Issues
+
 **Purpose:** Users report illegal dumping, hazardous waste, and environmental issues
 
 ```sql
@@ -96,6 +102,7 @@ Columns:
 ```
 
 **Indexes:**
+
 - `user_id` - User's reports
 - `status` - Track resolution
 - `category` - Filter by issue type
@@ -103,6 +110,7 @@ Columns:
 - `location (latitude, longitude)` - Geographic queries
 
 **Sample Data:**
+
 ```json
 {
   "id": "660e8400-e29b-41d4-a716-446655440001",
@@ -122,6 +130,7 @@ Columns:
 ---
 
 ### 3. **messages** - Chat & Communication
+
 **Purpose:** Store messages between users and collection workers
 
 ```sql
@@ -135,12 +144,14 @@ Columns:
 ```
 
 **Indexes:**
+
 - `pickup_id` - Messages for specific pickup
 - `from_user_id` - Sent messages
 - `to_user_id` - Received messages
 - `conversation (pickup_id, from_user_id, to_user_id)` - Full conversation threads
 
 **Sample Data:**
+
 ```json
 {
   "id": "770e8400-e29b-41d4-a716-446655440002",
@@ -155,6 +166,7 @@ Columns:
 ---
 
 ### 4. **buyback_orders** - Sell Recyclables
+
 **Purpose:** Track buyback orders for recyclable materials
 
 ```sql
@@ -174,23 +186,26 @@ Columns:
 ```
 
 **Indexes:**
+
 - `user_id` - User's orders
 - `status` - Track order progress
 - `material_type` - Inventory management
 
 **Sample Data:**
+
 ```json
 {
   "id": "880e8400-e29b-41d4-a716-446655440003",
   "user_id": "mock-user-1",
   "material_type": "plastic",
   "weight_kg": 5.5,
-  "price_quote": 55.00,
+  "price_quote": 55.0,
   "status": "confirmed"
 }
 ```
 
 **Price Quote Formula:**
+
 ```
 Plastic: ₹10/kg
 Paper: ₹6/kg
@@ -203,6 +218,7 @@ Other: ₹3/kg
 ---
 
 ### 5. **marketplace_listings** - Sell Items
+
 **Purpose:** List pre-loved items for sale
 
 ```sql
@@ -223,6 +239,7 @@ Columns:
 ```
 
 **Indexes:**
+
 - `user_id` - Seller's listings
 - `category` - Browse by type
 - `condition` - Filter by condition
@@ -230,6 +247,7 @@ Columns:
 - `price` - Price range queries
 
 **Sample Data:**
+
 ```json
 {
   "id": "990e8400-e29b-41d4-a716-446655440004",
@@ -238,8 +256,11 @@ Columns:
   "category": "electronics",
   "condition": "used",
   "description": "Excellent condition, 256GB SSD, 8GB RAM, Core i5",
-  "price": 45000.00,
-  "images": ["https://example.com/laptop1.jpg", "https://example.com/laptop2.jpg"],
+  "price": 45000.0,
+  "images": [
+    "https://example.com/laptop1.jpg",
+    "https://example.com/laptop2.jpg"
+  ],
   "is_active": true
 }
 ```
@@ -247,6 +268,7 @@ Columns:
 ---
 
 ### 6. **marketplace_orders** - Purchase Orders
+
 **Purpose:** Track marketplace purchase orders
 
 ```sql
@@ -263,17 +285,19 @@ Columns:
 ```
 
 **Relationships:**
+
 - 1 listing → many orders
 - FK constraint: listing_id → marketplace_listings(id) [CASCADE]
 
 **Sample Data:**
+
 ```json
 {
   "id": "aa0e8400-e29b-41d4-a716-446655440005",
   "listing_id": "990e8400-e29b-41d4-a716-446655440004",
   "buyer_id": "mock-user-2",
   "seller_id": "mock-user-1",
-  "price": 43000.00,
+  "price": 43000.0,
   "status": "confirmed"
 }
 ```
@@ -281,6 +305,7 @@ Columns:
 ---
 
 ### 7. **marketplace_offers** - Price Negotiation
+
 **Purpose:** Handle buyer offers on listings
 
 ```sql
@@ -297,13 +322,14 @@ Columns:
 ```
 
 **Sample Data:**
+
 ```json
 {
   "id": "bb0e8400-e29b-41d4-a716-446655440006",
   "listing_id": "990e8400-e29b-41d4-a716-446655440004",
   "buyer_id": "mock-user-2",
   "seller_id": "mock-user-1",
-  "offer_price": 40000.00,
+  "offer_price": 40000.0,
   "status": "open"
 }
 ```
@@ -311,6 +337,7 @@ Columns:
 ---
 
 ### 8. **recycling_centers** - Facilities Directory
+
 **Purpose:** Store information about recycling facilities
 
 ```sql
@@ -337,6 +364,7 @@ Columns:
 ```
 
 **Sample Data:**
+
 ```json
 {
   "id": "mock-1",
@@ -356,6 +384,7 @@ Columns:
 ---
 
 ### 9. **user_profiles** - User Information
+
 **Purpose:** Extended user profile data beyond auth
 
 ```sql
@@ -381,14 +410,15 @@ Columns:
 ```
 
 **Sample Data:**
+
 ```json
 {
   "id": "mock-user-1",
   "name": "Koushik Juluri",
   "email": "koushik@example.com",
   "phone": "+91 9876543210",
-  "eco_score": 850.00,
-  "points": 5000.00,
+  "eco_score": 850.0,
+  "points": 5000.0,
   "waste_classified_kg": 125.5,
   "pickups_completed": 8,
   "joined_date": "2024-01-01T00:00:00"
@@ -398,6 +428,7 @@ Columns:
 ---
 
 ### 10. **user_points** - Points Ledger
+
 **Purpose:** Track all point transactions for audit trail
 
 ```sql
@@ -412,6 +443,7 @@ Columns:
 ```
 
 **Sample Reasons:**
+
 - "Completed pickup"
 - "Waste classification"
 - "Environmental report"
@@ -421,6 +453,7 @@ Columns:
 ---
 
 ### 11. **vouchers** - Reward Codes
+
 **Purpose:** Manage discount vouchers and reward codes
 
 ```sql
@@ -440,6 +473,7 @@ Columns:
 ---
 
 ### 12. **activity_logs** - Audit Trail
+
 **Purpose:** Track all user activities for monitoring
 
 ```sql
@@ -482,31 +516,36 @@ Buyers/Sellers ──── Marketplace Orders
 ## How to Deploy
 
 ### Step 1: Access Supabase SQL Editor
+
 1. Log in to [Supabase Dashboard](https://supabase.com)
 2. Select your project
 3. Go to **SQL Editor** → **New Query**
 
 ### Step 2: Run the Schema SQL
+
 1. Copy the entire content of `SUPABASE_SCHEMA.sql`
 2. Paste into the SQL Editor
 3. Click **Run** button
 4. Wait for successful completion
 
 ### Step 3: Verify Tables
+
 ```sql
 -- Check all tables were created
-SELECT * FROM information_schema.tables 
+SELECT * FROM information_schema.tables
 WHERE table_schema = 'public';
 ```
 
 ### Step 4: Verify Row Level Security
+
 ```sql
 -- Check RLS policies
-SELECT * FROM pg_policies 
+SELECT * FROM pg_policies
 WHERE schemaname = 'public';
 ```
 
 ### Step 5: Test Insert
+
 ```sql
 -- Test inserting a user profile
 INSERT INTO user_profiles (id, name, email)
@@ -520,23 +559,24 @@ SELECT * FROM user_profiles WHERE id = 'test-user';
 
 ## Data Types Reference
 
-| Type | Description | Example |
-|------|-------------|---------|
-| UUID | Unique 36-char identifier | `550e8400-e29b-41d4-a716-446655440000` |
-| VARCHAR(n) | Text with max length | `'scheduled'`, `'plastic'` |
-| TEXT | Unlimited text | Long descriptions, JSON |
-| NUMERIC(a,b) | Decimal numbers | `150.50` (weight, price) |
-| INTEGER | Whole numbers | `5`, `100` |
-| BOOLEAN | True/False | `TRUE`, `FALSE` |
-| TIMESTAMP WITH TIME ZONE | Date and time with timezone | `2024-01-15 14:30:00+00` |
-| TEXT[] | Array of text | `['plastic', 'glass', 'metal']` |
-| JSONB | JSON data structure | `{"type": "electronics", "value": 5000}` |
+| Type                     | Description                 | Example                                  |
+| ------------------------ | --------------------------- | ---------------------------------------- |
+| UUID                     | Unique 36-char identifier   | `550e8400-e29b-41d4-a716-446655440000`   |
+| VARCHAR(n)               | Text with max length        | `'scheduled'`, `'plastic'`               |
+| TEXT                     | Unlimited text              | Long descriptions, JSON                  |
+| NUMERIC(a,b)             | Decimal numbers             | `150.50` (weight, price)                 |
+| INTEGER                  | Whole numbers               | `5`, `100`                               |
+| BOOLEAN                  | True/False                  | `TRUE`, `FALSE`                          |
+| TIMESTAMP WITH TIME ZONE | Date and time with timezone | `2024-01-15 14:30:00+00`                 |
+| TEXT[]                   | Array of text               | `['plastic', 'glass', 'metal']`          |
+| JSONB                    | JSON data structure         | `{"type": "electronics", "value": 5000}` |
 
 ---
 
 ## Constraints & Validation
 
 ### Check Constraints
+
 ```sql
 -- Waste type validation
 CONSTRAINT valid_waste_type CHECK (
@@ -554,19 +594,21 @@ CONSTRAINT positive_weight CHECK (weight_kg > 0)
 ```
 
 ### Foreign Key Constraints
+
 ```sql
 -- Buyback order references pickup
-ALTER TABLE buyback_orders 
-ADD CONSTRAINT fk_buyback_pickup 
+ALTER TABLE buyback_orders
+ADD CONSTRAINT fk_buyback_pickup
 FOREIGN KEY (pickup_id) REFERENCES pickups(id);
 
 -- Marketplace order references listing
-ALTER TABLE marketplace_orders 
-ADD CONSTRAINT fk_order_listing 
+ALTER TABLE marketplace_orders
+ADD CONSTRAINT fk_order_listing
 FOREIGN KEY (listing_id) REFERENCES marketplace_listings(id);
 ```
 
 ### Unique Constraints
+
 ```sql
 -- Unique voucher codes
 ALTER TABLE vouchers ADD UNIQUE(code);
@@ -582,24 +624,29 @@ ALTER TABLE user_profiles ADD UNIQUE(email);
 All tables have RLS enabled with the following policies:
 
 ### pickups
+
 - ✅ Users can view their own pickups
 - ✅ Users can insert their own pickups
 - ✅ Users can update their own pickups
 
 ### illegal_reports
+
 - ✅ Users can view their own reports
 - ✅ Admins can view all reports
 - ✅ Users can insert reports
 
 ### messages
+
 - ✅ Users can only view messages they sent or received
 - ✅ Authenticated users can see all messages
 
 ### marketplace_listings
+
 - ✅ Anyone can view active listings
 - ✅ Users can only modify their own listings
 
 ### user_profiles
+
 - ✅ Users can only view and update their own profile
 
 ---
@@ -607,30 +654,34 @@ All tables have RLS enabled with the following policies:
 ## Common Queries
 
 ### Find user's recent pickups
+
 ```sql
-SELECT * FROM pickups 
-WHERE user_id = 'user-id' 
-ORDER BY created_at DESC 
+SELECT * FROM pickups
+WHERE user_id = 'user-id'
+ORDER BY created_at DESC
 LIMIT 10;
 ```
 
 ### Get pending reports
+
 ```sql
-SELECT * FROM illegal_reports 
-WHERE status = 'new' 
+SELECT * FROM illegal_reports
+WHERE status = 'new'
 ORDER BY severity DESC, created_at ASC;
 ```
 
 ### Calculate user points
+
 ```sql
-SELECT user_id, SUM(points) as total_points 
-FROM user_points 
+SELECT user_id, SUM(points) as total_points
+FROM user_points
 GROUP BY user_id;
 ```
 
 ### Find nearby recycling centers
+
 ```sql
-SELECT id, name, address, 
+SELECT id, name, address,
        SQRT(POWER(latitude - 40.7128, 2) + POWER(longitude - (-74.006), 2)) as distance
 FROM recycling_centers
 WHERE operational_status = 'open'
@@ -639,9 +690,10 @@ LIMIT 10;
 ```
 
 ### Get active marketplace listings
+
 ```sql
-SELECT * FROM marketplace_listings 
-WHERE is_active = TRUE 
+SELECT * FROM marketplace_listings
+WHERE is_active = TRUE
 AND category = 'electronics'
 ORDER BY created_at DESC;
 ```
@@ -651,15 +703,19 @@ ORDER BY created_at DESC;
 ## Support & Troubleshooting
 
 ### Issue: "Row level security" errors
+
 **Solution:** Ensure you're authenticated with Supabase. Use the authenticated user's ID.
 
 ### Issue: Foreign key constraint violation
+
 **Solution:** Ensure referenced records exist before inserting. E.g., create user profile before inserting points.
 
 ### Issue: Duplicate key value violates unique constraint
+
 **Solution:** Check for duplicate emails, codes, or IDs before insertion.
 
 ### Issue: Column type mismatch
+
 **Solution:** Verify data types match table schema. Convert string IDs to VARCHAR, numeric values to NUMERIC, etc.
 
 ---

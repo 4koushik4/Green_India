@@ -9,11 +9,12 @@ This guide explains how your EcoSort React app connects to the newly created Sup
 ## 📦 Current Integration Status
 
 ### ✅ Already Integrated
+
 The app already has Supabase client setup. Check:
 
 ```typescript
 // client/lib/supabase.ts
-import { createClient } from '@supabase/supabase-js';
+import { createClient } from "@supabase/supabase-js";
 
 const supabase = createClient(
   process.env.VITE_SUPABASE_URL!,
@@ -22,6 +23,7 @@ const supabase = createClient(
 ```
 
 ### Environment Variables (Already Set)
+
 ```
 VITE_SUPABASE_URL=https://lmmvawkrkbxpfvkktcso.supabase.co
 VITE_SUPABASE_ANON_KEY=sb_publishable_HweyeDjpAfFIIm7pWtiumg_mjiW-zBS
@@ -37,10 +39,11 @@ VITE_SUPABASE_ANON_KEY=sb_publishable_HweyeDjpAfFIIm7pWtiumg_mjiW-zBS
 **Table:** `pickups`
 
 **How it works:**
+
 ```typescript
 // Form submission creates record
 const pickup = await createPickup({
-  user_id: user?.id || 'mock-user-1',
+  user_id: user?.id || "mock-user-1",
   name: values.name,
   email: values.email,
   phone: values.phone,
@@ -59,20 +62,21 @@ export async function createPickup(input: PickupInput): Promise<Pickup> {
     writeLocal(list);
     return item;
   }
-  
+
   // Primary: use Supabase
   const { data, error } = await supabase
-    .from('pickups')
+    .from("pickups")
     .insert(payload)
-    .select('*')
+    .select("*")
     .single();
-  
+
   if (error) throw error;
   return data;
 }
 ```
 
 **Data Flow:**
+
 ```
 Form Submit
     ↓
@@ -95,6 +99,7 @@ Show success notification
 **Table:** `illegal_reports`
 
 **How it works:**
+
 ```typescript
 // Form submission with photo
 const newReport = {
@@ -108,7 +113,7 @@ const newReport = {
   latitude: loc.lat,
   longitude: loc.lng,
   address: address.trim(),
-  status: 'new',
+  status: "new",
 };
 
 // Try localStorage first (always works)
@@ -117,13 +122,12 @@ writeLocal(list);
 
 // Try Supabase as secondary
 if (supabase) {
-  const { error } = await supabase
-    .from('illegal_reports')
-    .insert(newReport);
+  const { error } = await supabase.from("illegal_reports").insert(newReport);
 }
 ```
 
 **Status Flow:**
+
 ```
 new → in_progress → resolved
               ↘ rejected
@@ -137,6 +141,7 @@ new → in_progress → resolved
 **Table:** `recycling_centers`
 
 **How it works:**
+
 ```typescript
 // Uses OpenStreetMap API to fetch real-time data
 const overpassQuery = `
@@ -156,10 +161,11 @@ const list = centers.length > 0 ? centers : mockRecyclingCenters;
 ```
 
 **Optional: Cache Centers in Supabase**
+
 ```typescript
 // Add to activity after fetch
 if (supabase) {
-  await supabase.from('recycling_centers').upsert(facilities);
+  await supabase.from("recycling_centers").upsert(facilities);
 }
 ```
 
@@ -171,6 +177,7 @@ if (supabase) {
 **Table:** `buyback_orders`
 
 **How it works:**
+
 ```typescript
 // User selects material and weight
 const quote = getPriceQuote(material, weight);
@@ -178,8 +185,8 @@ const quote = getPriceQuote(material, weight);
 
 // Submit order
 const order = await createBuybackOrder({
-  user_id: user?.id || 'mock-user-1',
-  material_type: 'plastic',
+  user_id: user?.id || "mock-user-1",
+  material_type: "plastic",
   weight_kg: 5.5,
   // price_quote calculated automatically
 });
@@ -192,6 +199,7 @@ if (sb && user?.id) {
 ```
 
 **Database Entry:**
+
 ```sql
 INSERT INTO buyback_orders (user_id, material_type, weight_kg, price_quote, status)
 VALUES ('user-123', 'plastic', 5.5, 55.00, 'quote');
@@ -208,14 +216,15 @@ UPDATE buyback_orders SET status = 'confirmed' WHERE id = 'order-id';
 **Table:** `marketplace_listings`
 
 **How it works:**
+
 ```typescript
 // User fills listing form
 const listing = await createListing({
-  user_id: user?.id || 'mock-user-1',
-  title: 'Dell Laptop',
-  category: 'electronics', // electronics, furniture, books, clothes, other
-  condition: 'used', // new, used, repair
-  description: 'Core i5, 8GB RAM, 256GB SSD',
+  user_id: user?.id || "mock-user-1",
+  title: "Dell Laptop",
+  category: "electronics", // electronics, furniture, books, clothes, other
+  condition: "used", // new, used, repair
+  description: "Core i5, 8GB RAM, 256GB SSD",
   price: 45000,
   images: imageUrls, // base64 or external URLs
 });
@@ -228,9 +237,9 @@ export async function createListing(input: ListingInput): Promise<Listing> {
     write(LS_LISTINGS, list);
     return item;
   }
-  
+
   const { data, error } = await supabase
-    .from('marketplace_listings')
+    .from("marketplace_listings")
     .insert({
       user_id: input.user_id,
       title: input.title,
@@ -240,12 +249,13 @@ export async function createListing(input: ListingInput): Promise<Listing> {
       price: input.price,
       images: input.images,
     })
-    .select('*')
+    .select("*")
     .single();
 }
 ```
 
 **Related Tables:**
+
 - `marketplace_listings` - The item listing
 - `marketplace_orders` - When someone buys it
 - `marketplace_offers` - When someone makes an offer
@@ -258,13 +268,14 @@ export async function createListing(input: ListingInput): Promise<Listing> {
 **Tables:** `messages`, `pickups`
 
 **How it works:**
+
 ```typescript
 // Send message to worker
 const message = await sendMessage({
   pickup_id: pickupId, // Associated with pickup
-  from_user_id: user?.id || 'mock-user-1',
-  to_user_id: 'worker-bot',
-  body: 'When can you pick up my items?',
+  from_user_id: user?.id || "mock-user-1",
+  to_user_id: "worker-bot",
+  body: "When can you pick up my items?",
 });
 
 // Groq API provides AI response
@@ -274,15 +285,16 @@ const reply = await getAIReply(content, context);
 // Auto-reply saved back to messages table
 await sendMessage({
   pickup_id: pickupId,
-  from_user_id: 'worker-bot',
+  from_user_id: "worker-bot",
   to_user_id: user?.id,
   body: reply, // AI-generated response
 });
 ```
 
 **Message Thread:**
+
 ```sql
-SELECT * FROM messages 
+SELECT * FROM messages
 WHERE pickup_id = 'pickup-123'
 ORDER BY created_at ASC;
 
@@ -298,6 +310,7 @@ ORDER BY created_at ASC;
 ## 🔄 Data Synchronization
 
 ### Local Storage Fallback
+
 All features use this pattern:
 
 ```typescript
@@ -318,27 +331,28 @@ const writeLocal = (list: Item[]) => {
 
 export async function createItem(input) {
   const item = { id: `local-${Date.now()}`, ...input };
-  
+
   // Always save to localStorage first (offline support)
   const list = readLocal();
   list.unshift(item);
   writeLocal(list);
-  
+
   // Try Supabase if available (online sync)
   if (!supabase) return item;
-  
+
   const { data, error } = await supabase
-    .from('items')
+    .from("items")
     .insert(item)
-    .select('*')
+    .select("*")
     .single();
-  
-  if (error) console.warn('Supabase sync failed:', error);
+
+  if (error) console.warn("Supabase sync failed:", error);
   return data || item;
 }
 ```
 
 **Benefits:**
+
 - ✅ Works offline
 - ✅ Syncs when online
 - ✅ No data loss
@@ -348,21 +362,22 @@ export async function createItem(input) {
 ## 📊 Database Queries in Components
 
 ### Example 1: List User's Pickups
+
 ```typescript
 // client/lib/pickups.ts
 export async function listUserPickups(userId: string): Promise<Pickup[]> {
   if (!supabase) {
     return readLocal()
-      .filter(p => p.user_id === userId)
+      .filter((p) => p.user_id === userId)
       .sort((a, b) => b.created_at.localeCompare(a.created_at));
   }
-  
+
   const { data, error } = await supabase
-    .from('pickups')
-    .select('*')
-    .eq('user_id', userId)
-    .order('created_at', { ascending: false });
-  
+    .from("pickups")
+    .select("*")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false });
+
   if (error) throw error;
   return data;
 }
@@ -372,34 +387,35 @@ const { user } = useAuth();
 const [pickups, setPickups] = useState<Pickup[]>([]);
 
 useEffect(() => {
-  listUserPickups(user?.id || 'mock-user-1')
+  listUserPickups(user?.id || "mock-user-1")
     .then(setPickups)
     .catch(console.error);
 }, [user?.id]);
 ```
 
 ### Example 2: Search Listings
+
 ```typescript
 // client/lib/marketplace.ts
 export async function listListings(filter?: ListingFilter): Promise<Listing[]> {
   if (!supabase) {
     let items = read<Listing>(LS_LISTINGS);
     if (filter?.q) {
-      items = items.filter(i =>
-        (i.title + ' ' + (i.description || ''))
+      items = items.filter((i) =>
+        (i.title + " " + (i.description || ""))
           .toLowerCase()
-          .includes(filter.q!.toLowerCase())
+          .includes(filter.q!.toLowerCase()),
       );
     }
     return items;
   }
-  
-  let q = supabase.from('marketplace_listings').select('*');
-  if (filter?.category) q = q.eq('category', filter.category);
-  if (filter?.min) q = q.gte('price', filter.min);
-  if (filter?.max) q = q.lte('price', filter.max);
-  
-  const { data, error } = await q.order('created_at', { ascending: false });
+
+  let q = supabase.from("marketplace_listings").select("*");
+  if (filter?.category) q = q.eq("category", filter.category);
+  if (filter?.min) q = q.gte("price", filter.min);
+  if (filter?.max) q = q.lte("price", filter.max);
+
+  const { data, error } = await q.order("created_at", { ascending: false });
   return data || [];
 }
 ```
@@ -409,6 +425,7 @@ export async function listListings(filter?: ListingFilter): Promise<Listing[]> {
 ## 🔐 Row Level Security (RLS)
 
 Your tables have RLS enabled. Users can only see:
+
 - ✅ Their own pickups
 - ✅ Their own reports
 - ✅ Their own messages
@@ -416,6 +433,7 @@ Your tables have RLS enabled. Users can only see:
 - ✅ Their own profile
 
 **Example - Pickup Privacy:**
+
 ```sql
 -- User 'user-1' can see this:
 SELECT * FROM pickups WHERE user_id = 'user-1';
@@ -425,16 +443,17 @@ SELECT * FROM pickups WHERE user_id = 'user-1'; -- Returns []
 ```
 
 **In React Code:**
+
 ```typescript
 // Always use authenticated user context
 const { user } = useAuth();
 
 // Query automatically filtered by RLS
 const { data } = await supabase
-  .from('pickups')
-  .select('*')
-  .eq('user_id', user?.id);
-  // Only returns this user's pickups
+  .from("pickups")
+  .select("*")
+  .eq("user_id", user?.id);
+// Only returns this user's pickups
 
 // No need to check permissions manually - DB enforces it!
 ```
@@ -444,24 +463,24 @@ const { data } = await supabase
 ## ✨ Best Practices
 
 ### 1. Error Handling
+
 ```typescript
 try {
-  const result = await supabase
-    .from('pickups')
-    .insert(pickup);
-  
+  const result = await supabase.from("pickups").insert(pickup);
+
   if (error) {
-    console.error('Insert failed:', error.message);
+    console.error("Insert failed:", error.message);
     // Fallback: use localStorage
     writeLocal([...readLocal(), pickup]);
   }
 } catch (err) {
-  console.error('Unexpected error:', err);
-  toast({ title: 'Error', description: 'Failed to save pickup' });
+  console.error("Unexpected error:", err);
+  toast({ title: "Error", description: "Failed to save pickup" });
 }
 ```
 
 ### 2. Loading States
+
 ```typescript
 const [loading, setLoading] = useState(false);
 
@@ -477,18 +496,20 @@ const load = async () => {
 ```
 
 ### 3. Real-time Updates
+
 ```typescript
 // Subscribe to changes (optional)
 supabase
-  .from('pickups')
-  .on('*', payload => {
-    console.log('Change received!', payload);
+  .from("pickups")
+  .on("*", (payload) => {
+    console.log("Change received!", payload);
     // Refresh data
   })
   .subscribe();
 ```
 
 ### 4. Type Safety
+
 ```typescript
 // Use TypeScript interfaces
 interface Pickup {
@@ -547,20 +568,20 @@ export function DebugDatabase() {
         'pickups', 'illegal_reports', 'messages', 'buyback_orders',
         'marketplace_listings', 'user_profiles', 'recycling_centers'
       ];
-      
+
       for (const table of tables) {
         const { count, error } = await supabase
           .from(table)
           .select('*', { count: 'exact' })
           .limit(1);
-        
+
         console.log(`${table}: ${count} records, error: ${error?.message}`);
       }
     };
-    
+
     test();
   }, []);
-  
+
   return <div>Check console for database status</div>;
 }
 ```
@@ -586,17 +607,18 @@ export function DebugDatabase() {
 ## 📈 Monitoring
 
 ### Check Database Health
+
 ```sql
 -- View recent errors
-SELECT * FROM pg_stat_statements 
+SELECT * FROM pg_stat_statements
 WHERE query LIKE '%error%'
 ORDER BY calls DESC;
 
 -- Check table sizes
-SELECT 
-  tablename, 
+SELECT
+  tablename,
   pg_size_pretty(pg_total_relation_size(schemaname||'.'||tablename)) as size
-FROM pg_tables 
+FROM pg_tables
 WHERE schemaname = 'public'
 ORDER BY pg_total_relation_size(schemaname||'.'||tablename) DESC;
 
@@ -607,7 +629,9 @@ GROUP BY 1, 2, 3;
 ```
 
 ### Set Up Alerts
+
 In Supabase Dashboard → **Monitoring**:
+
 - Alert on high query latency
 - Alert on connection errors
 - Alert on storage quota nearing limit
@@ -617,14 +641,18 @@ In Supabase Dashboard → **Monitoring**:
 ## 🆘 Troubleshooting
 
 ### Issue: "Cannot POST to /api/ai-chat"
+
 **Solution:** Groq API key may be missing
+
 ```bash
 # Check environment
 echo $GROQ_API_KEY
 ```
 
 ### Issue: "RLS policy prevents insert"
+
 **Solution:** Use authenticated user's ID
+
 ```typescript
 const { user } = useAuth();
 await supabase
@@ -633,7 +661,9 @@ await supabase
 ```
 
 ### Issue: "Foreign key constraint violation"
+
 **Solution:** Create parent record first
+
 ```typescript
 // Create user profile first
 await supabase.from('user_profiles').insert({ id: userId, ... });
@@ -643,11 +673,13 @@ await supabase.from('pickups').insert({ user_id: userId, ... });
 ```
 
 ### Issue: Data not syncing between tabs
+
 **Solution:** Use real-time subscriptions or polling
+
 ```typescript
 const unsubscribe = supabase
-  .from('pickups')
-  .on('*', payload => {
+  .from("pickups")
+  .on("*", (payload) => {
     // Refresh data
     loadPickups();
   })

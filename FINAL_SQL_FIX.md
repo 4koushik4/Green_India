@@ -1,6 +1,7 @@
 # 🔧 Final SQL Fix - Operational Status Error
 
 ## ❌ What Happened
+
 ```
 ERROR: 42703: column "operational_status" does not exist
 ```
@@ -47,6 +48,7 @@ Use file: **`SUPABASE_SCHEMA_MINIMAL.sql`**
 5. Click **RUN** ▶️
 
 **You should see:**
+
 ```
 ✅ Success!
 12 tables created
@@ -60,8 +62,8 @@ Paste this verification query:
 
 ```sql
 SELECT COUNT(*) as tables_count
-FROM information_schema.tables 
-WHERE table_schema = 'public' 
+FROM information_schema.tables
+WHERE table_schema = 'public'
   AND table_type = 'BASE TABLE';
 ```
 
@@ -72,10 +74,11 @@ WHERE table_schema = 'public'
 ## 📊 What Changed?
 
 ### ❌ OLD Schema (Complex - Caused Errors)
+
 ```sql
 recycling_centers had:
 - operational_status
-- estimated_wait_time  
+- estimated_wait_time
 - facilities (array)
 - accessibility_wheelchair
 - accessibility_braille
@@ -90,6 +93,7 @@ recycling_centers had:
 ```
 
 ### ✅ NEW Schema (Simple - Works)
+
 ```sql
 recycling_centers now has:
 - id
@@ -113,28 +117,30 @@ recycling_centers now has:
 
 ## 🎯 Essential Features Still Work
 
-| Feature | Table | Status |
-|---------|-------|--------|
-| 🚚 Schedule Pickup | pickups | ✅ Works |
-| 📋 Report Issues | illegal_reports | ✅ Works |
-| 💬 Messages | messages | ✅ Works |
-| ♻️ Buy-Back | buyback_orders | ✅ Works |
-| 🛒 Marketplace | marketplace_listings | ✅ Works |
-| 🏭 Recycling Centers | recycling_centers | ✅ Works (simpler) |
-| 👤 User Profiles | user_profiles | ✅ Works |
-| 🎁 Gamification | user_points, vouchers | ✅ Works |
+| Feature              | Table                 | Status             |
+| -------------------- | --------------------- | ------------------ |
+| 🚚 Schedule Pickup   | pickups               | ✅ Works           |
+| 📋 Report Issues     | illegal_reports       | ✅ Works           |
+| 💬 Messages          | messages              | ✅ Works           |
+| ♻️ Buy-Back          | buyback_orders        | ✅ Works           |
+| 🛒 Marketplace       | marketplace_listings  | ✅ Works           |
+| 🏭 Recycling Centers | recycling_centers     | ✅ Works (simpler) |
+| 👤 User Profiles     | user_profiles         | ✅ Works           |
+| 🎁 Gamification      | user_points, vouchers | ✅ Works           |
 
 ---
 
 ## 🚀 Instructions Summary
 
 ### Quick Reference
+
 1. **Delete old tables** - Run DROP TABLE script
 2. **Copy minimal schema** - Use SUPABASE_SCHEMA_MINIMAL.sql
 3. **Verify** - Run COUNT query
 4. **Done!** - Ready to use
 
 ### Time Required
+
 - ⏱️ 3-4 minutes total
 - ✅ No data loss (starting fresh)
 - ✅ No complex columns to break
@@ -148,7 +154,7 @@ recycling_centers now has:
 ✅ **Proper Indexes** - All key columns indexed  
 ✅ **RLS Enabled** - Security policies active  
 ✅ **Sample Data** - Ready to use  
-✅ **PostgreSQL Compatible** - Pure SQL, no Supabase-specific syntax issues  
+✅ **PostgreSQL Compatible** - Pure SQL, no Supabase-specific syntax issues
 
 ---
 
@@ -157,9 +163,10 @@ recycling_centers now has:
 Run each test to verify:
 
 ### Test 1: All Tables Exist
+
 ```sql
-SELECT table_name 
-FROM information_schema.tables 
+SELECT table_name
+FROM information_schema.tables
 WHERE table_schema = 'public'
 ORDER BY table_name;
 ```
@@ -167,16 +174,18 @@ ORDER BY table_name;
 **Expected: 12 rows with all table names**
 
 ### Test 2: Recycling Centers Has Latitude
+
 ```sql
-SELECT column_name 
-FROM information_schema.columns 
-WHERE table_name = 'recycling_centers' 
+SELECT column_name
+FROM information_schema.columns
+WHERE table_name = 'recycling_centers'
   AND column_name = 'latitude';
 ```
 
 **Expected: `latitude`** ✅
 
 ### Test 3: Insert Test Data
+
 ```sql
 INSERT INTO public.illegal_reports (
   user_id, description, category, severity, latitude, longitude, status
@@ -204,6 +213,7 @@ DELETE FROM public.illegal_reports WHERE user_id = 'test-user';
 ## 🎉 Ready!
 
 After running these steps, you'll have:
+
 - ✅ 12 working tables
 - ✅ All essential columns
 - ✅ No SQL errors
@@ -215,12 +225,15 @@ After running these steps, you'll have:
 ## 🆘 If You Still Get Errors
 
 ### Error: "column still doesn't exist"
+
 **Solution:** Make sure you ran the DROP TABLE script first. Some old table definition might still be cached.
 
 ### Error: "syntax error"
+
 **Solution:** Copy the **entire** SUPABASE_SCHEMA_MINIMAL.sql file, don't skip any lines.
 
 ### Error: "permission denied"
+
 **Solution:** In Supabase, go to **Database** → **Roles** and check your role has CREATE permissions.
 
 ---

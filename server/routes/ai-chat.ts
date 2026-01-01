@@ -37,19 +37,22 @@ export const aiChatHandler: RequestHandler = async (req, res) => {
     ];
 
     try {
-      const resp = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${groqApiKey}`,
+      const resp = await fetch(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${groqApiKey}`,
+          },
+          body: JSON.stringify({
+            model: "mixtral-8x7b-32768",
+            messages: finalMessages,
+            temperature: 0.3,
+            max_tokens: 256,
+          }),
         },
-        body: JSON.stringify({
-          model: "mixtral-8x7b-32768",
-          messages: finalMessages,
-          temperature: 0.3,
-          max_tokens: 256,
-        }),
-      });
+      );
 
       if (!resp.ok) {
         const text = await resp.text();

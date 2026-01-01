@@ -9,9 +9,11 @@ Use this guide to select exactly which tables you need based on the features you
 ## 📋 Feature Modules
 
 ### 🚚 **PICKUP COLLECTION SYSTEM**
+
 **What it does:** Users schedule waste pickups from their homes, workers collect it
 
 **Tables needed:**
+
 ```
 ✅ waste_pickups (REQUIRED)
 ✅ messages (for notifications)
@@ -20,10 +22,11 @@ Use this guide to select exactly which tables you need based on the features you
 ```
 
 **Components:**
+
 ```
 SchedulePickupPage/
 ├── PickupRequestForm
-├── MyPickupsPage  
+├── MyPickupsPage
 ├── PickupDetailPage (track status)
 └── PickupHistoryPage
 
@@ -32,6 +35,7 @@ AdminDashboard/
 ```
 
 **Points System:**
+
 ```
 Schedule pickup        → +10 points
 Confirm location       → +5 points
@@ -45,9 +49,11 @@ TOTAL:                 → up to 65 points per pickup
 ---
 
 ### 📋 **ENVIRONMENTAL REPORTING**
+
 **What it does:** Users report illegal dumping, pollution, broken bins; track resolution
 
 **Tables needed:**
+
 ```
 ✅ environmental_reports (REQUIRED)
 ✅ messages (for status updates)
@@ -56,6 +62,7 @@ TOTAL:                 → up to 65 points per pickup
 ```
 
 **Components:**
+
 ```
 ReportIssueePage/
 ├── ReportForm (with photo upload & geolocation)
@@ -67,6 +74,7 @@ AdminDashboard/
 ```
 
 **Points System:**
+
 ```
 File report                  → +20 points
 Get administrative review    → notification
@@ -81,9 +89,11 @@ TOTAL:                       → up to 150 points per report
 ---
 
 ### 🛒 **MARKETPLACE - SELL ITEMS**
+
 **What it does:** Users list unused items for sale (promote reuse)
 
 **Tables needed:**
+
 ```
 ✅ marketplace_listings (REQUIRED)
 ✅ marketplace_orders (REQUIRED)
@@ -93,6 +103,7 @@ TOTAL:                       → up to 150 points per report
 ```
 
 **Components:**
+
 ```
 MarketplacePage/
 ├── BrowseListingsPage (search, filter by category)
@@ -108,6 +119,7 @@ SellerDashboard/
 ```
 
 **Points System:**
+
 ```
 Create listing        → +5 points
 List for 7 days       → +5 points bonus
@@ -123,9 +135,11 @@ TOTAL per listing:    → up to 45 points
 ---
 
 ### ♻️ **BUYBACK PROGRAM**
+
 **What it does:** Users sell recyclable materials (plastic, metal, paper) for cash
 
 **Tables needed:**
+
 ```
 ✅ buyback_orders (REQUIRED)
 ✅ messages (for order updates)
@@ -134,6 +148,7 @@ TOTAL per listing:    → up to 45 points
 ```
 
 **Components:**
+
 ```
 BuybackPage/
 ├── BuybackFormPage (material type, weight, price calc)
@@ -146,6 +161,7 @@ WorkerDashboard/
 ```
 
 **Points System:**
+
 ```
 Submit order           → +10 points
 Confirm details        → +5 points
@@ -160,14 +176,17 @@ TOTAL per order:       → depends on weight & value
 ---
 
 ### 💬 **MESSAGING & NOTIFICATIONS**
+
 **What it does:** In-app messaging for order updates, alerts, support
 
 **Tables needed:**
+
 ```
 ✅ messages (REQUIRED)
 ```
 
 **Components:**
+
 ```
 MessagingUI/
 ├── InboxPage
@@ -187,15 +206,18 @@ Features:
 ---
 
 ### 👥 **SOCIAL FEATURES**
+
 **What it does:** Follow friends, local communities, group leaderboards
 
 **Tables needed:**
+
 ```
 ✅ user_followers (REQUIRED)
 ✅ leaderboard_entries (extend existing)
 ```
 
 **Components:**
+
 ```
 CommunityPage/
 ├── FollowUserButton
@@ -210,6 +232,7 @@ SocialDashboard/
 ```
 
 **Points System:**
+
 ```
 Invite friend         → +50 points (one-time)
 Friend completes action → +10 bonus points (for you)
@@ -223,9 +246,11 @@ Monthly top 3 global  → +500 + special recognition
 ---
 
 ### 🏆 **CHALLENGES & CONTESTS**
+
 **What it does:** Time-limited challenges (weekly, monthly) with rewards
 
 **Tables needed:**
+
 ```
 ✅ challenges (REQUIRED)
 ✅ user_challenge_participation (REQUIRED)
@@ -233,6 +258,7 @@ Monthly top 3 global  → +500 + special recognition
 ```
 
 **Components:**
+
 ```
 ChallengesPage/
 ├── ActiveChallengesDisplay
@@ -245,6 +271,7 @@ Dashboard/
 ```
 
 **Sample Challenges:**
+
 ```
 Weekly:
 - "Sort It Fast!" - Classify 20 items this week (100 points)
@@ -266,15 +293,18 @@ Seasonal:
 ---
 
 ### 🌍 **CARBON FOOTPRINT & IMPACT**
+
 **What it does:** Show users environmental impact of their waste recycling
 
 **Tables needed:**
+
 ```
 ✅ carbon_footprint (REQUIRED)
 ✅ donations (optional: for verified impact)
 ```
 
 **Components:**
+
 ```
 ImpactPage/
 ├── CarbonTracker (CO2 saved visualization)
@@ -288,6 +318,7 @@ Dashboard/
 ```
 
 **Sample Conversions:**
+
 ```
 1 kg plastic recycled      → 1.5 kg CO2 avoided
 1 kg paper recycled        → 0.8 kg CO2 avoided
@@ -306,15 +337,18 @@ Total CO2 saved converted:
 ---
 
 ### 🎁 **BADGES & ACHIEVEMENTS**
+
 **What it does:** Visual badges/achievements to recognize user milestones
 
 **Tables needed:**
+
 ```
 ✅ badges (REQUIRED)
 ✅ user_badges (REQUIRED)
 ```
 
 **Components:**
+
 ```
 AchievementsPage/
 ├── AllBadgesDisplay
@@ -327,6 +361,7 @@ ProfileUI/
 ```
 
 **Sample Badges:**
+
 ```
 Bronze Level (easy):
 - First Sort (classify 1 item)
@@ -354,15 +389,18 @@ Platinum (very hard):
 ---
 
 ### 💚 **DONATIONS & GIVING**
+
 **What it does:** Users donate points to environmental causes
 
 **Tables needed:**
+
 ```
 ✅ donations (REQUIRED)
 ✅ rewards (extend existing)
 ```
 
 **Components:**
+
 ```
 DonationsPage/
 ├── AvailableCausesDisplay
@@ -385,27 +423,29 @@ Causes:
 
 ## 📊 Implementation Recommendation Matrix
 
-| Feature | Difficulty | Dev Time | User Value | Recommended Order |
-|---------|-----------|----------|-----------|------------------|
-| Waste Classification | Low | 1 week | High | 1 (existing) |
-| Messaging | Low | 1 week | High | 2 |
-| Pickup Collection | Medium | 2 weeks | Very High | 3 |
-| Environmental Reports | Medium | 2 weeks | Very High | 4 |
-| Badges & Achievements | Very Low | 5 days | Medium | 5 |
-| Carbon Footprint | Low | 1 week | High | 6 |
-| Challenges | Medium | 2 weeks | High | 7 |
-| Social Features | Medium | 2 weeks | Medium | 8 |
-| Marketplace | High | 3 weeks | Medium | 9 |
-| Buyback Program | Medium | 2 weeks | High | 10 |
-| Recycling Center Reviews | Low | 1 week | Medium | 11 |
-| Donations | Low | 1 week | Medium | 12 |
+| Feature                  | Difficulty | Dev Time | User Value | Recommended Order |
+| ------------------------ | ---------- | -------- | ---------- | ----------------- |
+| Waste Classification     | Low        | 1 week   | High       | 1 (existing)      |
+| Messaging                | Low        | 1 week   | High       | 2                 |
+| Pickup Collection        | Medium     | 2 weeks  | Very High  | 3                 |
+| Environmental Reports    | Medium     | 2 weeks  | Very High  | 4                 |
+| Badges & Achievements    | Very Low   | 5 days   | Medium     | 5                 |
+| Carbon Footprint         | Low        | 1 week   | High       | 6                 |
+| Challenges               | Medium     | 2 weeks  | High       | 7                 |
+| Social Features          | Medium     | 2 weeks  | Medium     | 8                 |
+| Marketplace              | High       | 3 weeks  | Medium     | 9                 |
+| Buyback Program          | Medium     | 2 weeks  | High       | 10                |
+| Recycling Center Reviews | Low        | 1 week   | Medium     | 11                |
+| Donations                | Low        | 1 week   | Medium     | 12                |
 
 ---
 
 ## 🎯 Quick Implementation Profiles
 
 ### **PROFILE A: MVP (Minimum Viable Product)**
+
 Launch in 4 weeks with core features
+
 ```
 Must add tables:
 ✅ messages
@@ -419,7 +459,9 @@ Optional:
 ```
 
 ### **PROFILE B: Community-Focused**
+
 Launch in 6 weeks emphasizing community
+
 ```
 Must add tables:
 ✅ messages
@@ -436,7 +478,9 @@ Optional:
 ```
 
 ### **PROFILE C: Full-Featured**
+
 Launch in 10 weeks with complete ecosystem
+
 ```
 Add all 13 tables in this order:
 1. waste_pickups
@@ -453,7 +497,9 @@ Add all 13 tables in this order:
 ```
 
 ### **PROFILE D: Marketplace-First**
+
 Launch in 8 weeks emphasizing circular economy
+
 ```
 Must add tables:
 ✅ messages

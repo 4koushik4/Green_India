@@ -1,11 +1,13 @@
 # 🔧 Step-by-Step SQL Error Fix
 
 ## ❌ What Went Wrong
+
 ```
 ERROR: 42703: column "latitude" does not exist
 ```
 
 This happens when:
+
 1. Table wasn't created properly
 2. You ran only part of the SQL script
 3. RLS policies had syntax errors
@@ -15,6 +17,7 @@ This happens when:
 ## ✅ How to Fix - 5 Minutes
 
 ### STEP 1️⃣: Delete Old Tables
+
 **Time: 1 minute**
 
 1. Open Supabase Dashboard
@@ -44,6 +47,7 @@ DROP TABLE IF EXISTS public.user_profiles CASCADE;
 ---
 
 ### STEP 2️⃣: Use Fixed Schema
+
 **Time: 3 minutes**
 
 1. Go to file: `SUPABASE_SCHEMA_FIXED.sql`
@@ -57,16 +61,17 @@ DROP TABLE IF EXISTS public.user_profiles CASCADE;
 ---
 
 ### STEP 3️⃣: Verify Everything Works
+
 **Time: 1 minute**
 
 Run this verification query:
 
 ```sql
 -- Check all 12 tables exist
-SELECT 
+SELECT
   COUNT(*) as total_tables
-FROM information_schema.tables 
-WHERE table_schema = 'public' 
+FROM information_schema.tables
+WHERE table_schema = 'public'
   AND table_type = 'BASE TABLE';
 ```
 
@@ -98,6 +103,7 @@ WHERE table_schema = 'public'
 ## 📱 Screenshots / Instructions
 
 ### In SQL Editor:
+
 ```
 ┌────────────────────────────────────────┐
 │ New Query          × [Search tables]   │
@@ -118,13 +124,13 @@ WHERE table_schema = 'public'
 
 ## ✨ What the Fixed Schema Does
 
-| Component | What It Fixes |
-|-----------|--|
+| Component         | What It Fixes                       |
+| ----------------- | ----------------------------------- |
 | Table definitions | Uses explicit `public.schema` names |
-| Indexes | Properly created on all key columns |
-| RLS Policies | Correct syntax with table schema |
-| Sample data | Uses proper INSERT statements |
-| Constraints | Valid CHECK constraints |
+| Indexes           | Properly created on all key columns |
+| RLS Policies      | Correct syntax with table schema    |
+| Sample data       | Uses proper INSERT statements       |
+| Constraints       | Valid CHECK constraints             |
 
 ---
 
@@ -134,9 +140,9 @@ Once tables are created, run:
 
 ```sql
 -- Test 1: Check latitude column exists
-SELECT column_name 
-FROM information_schema.columns 
-WHERE table_name = 'illegal_reports' 
+SELECT column_name
+FROM information_schema.columns
+WHERE table_name = 'illegal_reports'
   AND column_name = 'latitude';
 
 -- Should return: 'latitude'
@@ -158,7 +164,7 @@ INSERT INTO public.illegal_reports (
 );
 
 -- Should succeed
-SELECT COUNT(*) FROM public.illegal_reports 
+SELECT COUNT(*) FROM public.illegal_reports
 WHERE user_id = 'test-user';
 
 -- Clean up
@@ -170,41 +176,48 @@ DELETE FROM public.illegal_reports WHERE user_id = 'test-user';
 ## ❓ FAQ
 
 ### Q: Will this delete my existing data?
+
 **A:** Only if you run Step 1. Skip Step 1 if you have data to keep.
 
 ### Q: Why the error in first place?
+
 **A:** The original SQL had RLS policy syntax that Supabase didn't like. Fixed version uses tested syntax.
 
 ### Q: Do I need to do this on every Supabase project?
+
 **A:** Only once per project. You can reuse this schema.
 
 ### Q: Can I run this multiple times?
+
 **A:** Yes, safe to run. Uses `IF NOT EXISTS` so idempotent.
 
 ### Q: What if I get a different error?
+
 **A:** Check `SQL_TROUBLESHOOTING.md` for other errors and solutions.
 
 ---
 
 ## ⏱️ Expected Timeline
 
-| Step | Time | Status |
-|------|------|--------|
-| 1. Delete old tables | 30 sec | Running... |
-| 2. Run fixed schema | 1-2 min | Running... |
-| 3. Verify tables | 30 sec | Check |
-| **Total** | **~5 min** | **✅ Done** |
+| Step                 | Time       | Status      |
+| -------------------- | ---------- | ----------- |
+| 1. Delete old tables | 30 sec     | Running...  |
+| 2. Run fixed schema  | 1-2 min    | Running...  |
+| 3. Verify tables     | 30 sec     | Check       |
+| **Total**            | **~5 min** | **✅ Done** |
 
 ---
 
 ## 📞 Need More Help?
 
 ### Check These Files for Details:
+
 - `DATABASE_SCHEMA_GUIDE.md` - What each table does
 - `SQL_TROUBLESHOOTING.md` - Common errors & fixes
 - `INTEGRATION_GUIDE.md` - How to connect React app
 
 ### Contact:
+
 - Supabase Docs: https://supabase.com/docs
 - Supabase Support: Click ? icon in dashboard
 
@@ -217,7 +230,7 @@ You'll have:
 ✅ Proper indexes for performance  
 ✅ RLS security policies enabled  
 ✅ Sample data ready  
-✅ Ready to connect React app  
+✅ Ready to connect React app
 
 **Now you can proceed with the app integration!**
 

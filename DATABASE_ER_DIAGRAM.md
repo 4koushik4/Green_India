@@ -192,6 +192,7 @@
 ## Data Flow Diagrams
 
 ### 1. Pickup Workflow
+
 ```
 User fills form
     │
@@ -212,6 +213,7 @@ User fills form
 ```
 
 ### 2. Environmental Report Workflow
+
 ```
 User reports issue
     │
@@ -232,6 +234,7 @@ Points awarded (if resolved) → [user_points]
 ```
 
 ### 3. Marketplace Transaction Workflow
+
 ```
 User lists item
     │
@@ -256,6 +259,7 @@ Order completion
 ```
 
 ### 4. Buyback Program Workflow
+
 ```
 User enters material details
     │
@@ -286,6 +290,7 @@ When paid: status → 'paid'
 ## Relationships Summary
 
 ### One-to-Many (1:N)
+
 - user_profiles (1) → pickups (N)
 - user_profiles (1) → illegal_reports (N)
 - user_profiles (1) → buyback_orders (N)
@@ -297,10 +302,12 @@ When paid: status → 'paid'
 - marketplace_listings (1) → marketplace_offers (N)
 
 ### One-to-One (1:1) Foreign Keys
+
 - messages.pickup_id → pickups (optional)
 - buyback_orders.pickup_id → pickups (optional)
 
 ### No Direct Relationships
+
 - recycling_centers (reference data, no FK)
 - activity_logs (audit data, loose FK to user_id)
 
@@ -308,20 +315,20 @@ When paid: status → 'paid'
 
 ## Primary Keys & Unique Constraints
 
-| Table | Primary Key | Unique Constraint |
-|-------|-------------|-------------------|
-| user_profiles | id (VARCHAR) | email |
-| pickups | id (UUID) | None |
-| illegal_reports | id (UUID) | None |
-| messages | id (UUID) | None |
-| buyback_orders | id (UUID) | None |
-| marketplace_listings | id (UUID) | None |
-| marketplace_orders | id (UUID) | None |
-| marketplace_offers | id (UUID) | None |
-| recycling_centers | id (VARCHAR) | None |
-| user_points | id (UUID) | None |
-| vouchers | id (UUID) | code |
-| activity_logs | id (UUID) | None |
+| Table                | Primary Key  | Unique Constraint |
+| -------------------- | ------------ | ----------------- |
+| user_profiles        | id (VARCHAR) | email             |
+| pickups              | id (UUID)    | None              |
+| illegal_reports      | id (UUID)    | None              |
+| messages             | id (UUID)    | None              |
+| buyback_orders       | id (UUID)    | None              |
+| marketplace_listings | id (UUID)    | None              |
+| marketplace_orders   | id (UUID)    | None              |
+| marketplace_offers   | id (UUID)    | None              |
+| recycling_centers    | id (VARCHAR) | None              |
+| user_points          | id (UUID)    | None              |
+| vouchers             | id (UUID)    | code              |
+| activity_logs        | id (UUID)    | None              |
 
 ---
 
@@ -353,6 +360,7 @@ LEAF NODES (Most Queried)
 ## Cardinality Examples
 
 ### Example 1: Pickup with Messages
+
 ```
 User (id: 'user-1')
 └── Pickup (id: 'uuid-1', waste_type: 'e-waste')
@@ -363,6 +371,7 @@ User (id: 'user-1')
 ```
 
 ### Example 2: Marketplace Transaction
+
 ```
 Seller (id: 'user-1')
 └── Listing (id: 'uuid-1', title: 'Laptop')
@@ -371,6 +380,7 @@ Seller (id: 'user-1')
 ```
 
 ### Example 3: User with Points
+
 ```
 User (id: 'user-1')
 └── Points History
@@ -386,19 +396,19 @@ User (id: 'user-1')
 
 ## Data Volume Estimates
 
-| Table | Monthly Growth | Annual | Notes |
-|-------|---|---|---|
-| pickups | 100-500 | 1.2k-6k | Peak in monsoon, winter |
-| illegal_reports | 50-200 | 600-2.4k | Event-driven |
-| messages | 1000+ | 12k+ | High frequency |
-| buyback_orders | 100-300 | 1.2k-3.6k | Seasonal |
-| marketplace_listings | 50-200 (active) | 500-2k (total) | User-generated |
-| marketplace_orders | 30-100 | 360-1.2k | Low adoption initially |
-| marketplace_offers | 50-150 | 600-1.8k | Per listing |
-| recycling_centers | 0-10 (additions) | Ref data | Minimal changes |
-| user_points | 5000+ | 60k+ | One per action |
-| vouchers | 100-500 | 1.2k-6k | Marketing campaigns |
-| activity_logs | 10000+ | 120k+ | High detail |
+| Table                | Monthly Growth   | Annual         | Notes                   |
+| -------------------- | ---------------- | -------------- | ----------------------- |
+| pickups              | 100-500          | 1.2k-6k        | Peak in monsoon, winter |
+| illegal_reports      | 50-200           | 600-2.4k       | Event-driven            |
+| messages             | 1000+            | 12k+           | High frequency          |
+| buyback_orders       | 100-300          | 1.2k-3.6k      | Seasonal                |
+| marketplace_listings | 50-200 (active)  | 500-2k (total) | User-generated          |
+| marketplace_orders   | 30-100           | 360-1.2k       | Low adoption initially  |
+| marketplace_offers   | 50-150           | 600-1.8k       | Per listing             |
+| recycling_centers    | 0-10 (additions) | Ref data       | Minimal changes         |
+| user_points          | 5000+            | 60k+           | One per action          |
+| vouchers             | 100-500          | 1.2k-6k        | Marketing campaigns     |
+| activity_logs        | 10000+           | 120k+          | High detail             |
 
 ---
 
@@ -427,17 +437,20 @@ Estimated Database Size (after 1 year):
 ## Scalability Considerations
 
 ### ✅ Scales Well
+
 - Horizontal partitioning by user_id
 - Geo-spatial indexing for centers
 - Time-based partitioning for logs
 - Archive old pickups (> 1 year)
 
 ### ⚠️ Monitor
+
 - messages table (high insert rate)
 - activity_logs table (unbounded growth)
 - Images in listings (use external storage)
 
 ### 🎯 Recommendations
+
 - Keep images in Supabase Storage, not in DB
 - Archive reports and logs quarterly
 - Use materialized views for reporting

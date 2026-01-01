@@ -2,7 +2,7 @@ import type { RequestHandler } from "express";
 
 export const aiChatHandler: RequestHandler = async (req, res) => {
   try {
-    const apiKey = process.env.OPENAI_API_KEY;
+    const groqApiKey = process.env.GROQ_API_KEY;
 
     const { messages, system } = req.body as {
       messages: { role: "user" | "assistant" | "system"; content: string }[];
@@ -26,7 +26,8 @@ export const aiChatHandler: RequestHandler = async (req, res) => {
       return `${prefix}${snippet ? `Regarding: "${snippet}". ` : ""}${tail}`;
     };
 
-    if (!apiKey) {
+    if (!groqApiKey) {
+      console.warn("GROQ_API_KEY not set, using fallback response");
       return res.json({ reply: makeFallback() });
     }
 
@@ -36,14 +37,14 @@ export const aiChatHandler: RequestHandler = async (req, res) => {
     ];
 
     try {
-      const resp = await fetch("https://api.openai.com/v1/chat/completions", {
+      const resp = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${apiKey}`,
+          Authorization: `Bearer ${groqApiKey}`,
         },
         body: JSON.stringify({
-          model: "gpt-4o-mini",
+          model: "mixtral-8x7b-32768",
           messages: finalMessages,
           temperature: 0.3,
           max_tokens: 256,
@@ -52,7 +53,7 @@ export const aiChatHandler: RequestHandler = async (req, res) => {
 
       if (!resp.ok) {
         const text = await resp.text();
-        console.warn("OpenAI request failed:", text);
+        console.warn("Groq API request failed:", text);
         return res.json({ reply: makeFallback() });
       }
 
@@ -61,7 +62,7 @@ export const aiChatHandler: RequestHandler = async (req, res) => {
       return res.json({ reply: reply || makeFallback() });
     } catch (e) {
       console.warn(
-        "OpenAI call error, using fallback:",
+        "Groq API call error, using fallback:",
         (e as any)?.message || e,
       );
       return res.json({ reply: makeFallback() });
